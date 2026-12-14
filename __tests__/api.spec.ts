@@ -9,6 +9,7 @@ describe("renderCodePen function", () => {
     renderCodePen({ "slug-hash": "abc" }, container);
 
     const iframe = container.querySelector("iframe");
+
     expect(iframe).toBeTruthy();
     expect(iframe?.src).toContain("https://codepen.io/anon/embed/abc");
   });
@@ -21,8 +22,11 @@ describe("renderCodePen function", () => {
     renderCodePen({ "slug-hash": "def" }, "#test-container");
 
     const wrapper = document.querySelector(".code-pen-embed-wrapper");
+
     expect(wrapper).toBeTruthy();
+
     const iframe = wrapper?.querySelector("iframe");
+
     expect(iframe).toBeTruthy();
     expect(iframe?.src).toContain("https://codepen.io/anon/embed/def");
 
@@ -35,12 +39,14 @@ describe("renderCodePen function", () => {
     renderCodePen({ prefill: { title: "Test" } });
 
     const form = document.body.querySelector("form");
+
     expect(form).toBeTruthy();
     expect(form?.target).toBe("_blank");
     expect(form?.method).toBe("post");
     expect(form?.action).toContain("https://codepen.io/embed/prefill");
 
     expect(submitSpy).toHaveBeenCalledWith();
+
     submitSpy.mockRestore();
   });
 
@@ -132,6 +138,7 @@ describe("renderCodePen function", () => {
     renderCodePen({ prefill: { title: "Test" }, "slug-hash": "ghi" }, container);
 
     const form = container.querySelector("form")!;
+
     expect(form).toBeTruthy();
 
     const dataInput = form.querySelector<HTMLInputElement>('input[name="data"]')!;
@@ -145,6 +152,7 @@ describe("renderCodePen function", () => {
     renderCodePen({ prefill: undefined, "slug-hash": "ghi" }, container);
 
     const form = container.querySelector("form")!;
+
     expect(form).toBeTruthy();
 
     const dataInput = form.querySelector<HTMLInputElement>('input[name="data"]')!;

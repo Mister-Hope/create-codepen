@@ -5,6 +5,7 @@ import { createElement } from "../src/utils.js";
 describe(createElement, () => {
   it("should create element with given tag name", () => {
     const div = createElement("div", {});
+
     expect(div.tagName).toBe("DIV");
   });
 
@@ -14,6 +15,7 @@ describe(createElement, () => {
       name: "data",
       value: "some-value",
     });
+
     expect(input.getAttribute("type")).toBe("hidden");
     expect(input.getAttribute("name")).toBe("data");
     expect(input.getAttribute("value")).toBe("some-value");
@@ -23,6 +25,7 @@ describe(createElement, () => {
     const div = createElement("div", {
       "data-id": 123,
     });
+
     expect(div.dataset.id).toBe("123");
   });
 

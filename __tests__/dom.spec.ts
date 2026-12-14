@@ -116,6 +116,7 @@ describe("appendFragment function", () => {
     fragment.append(child);
 
     appendFragment(container, fragment);
+
     expect(container.contains(child)).toBe(true);
   });
 
@@ -126,6 +127,7 @@ describe("appendFragment function", () => {
     const fragment = document.createDocumentFragment();
 
     const result = appendFragment(container, fragment);
+
     expect(result.className).toBe("code-pen-embed-wrapper");
     expect(parent.contains(result)).toBe(true);
     expect(parent.contains(container)).toBe(false);
@@ -144,6 +146,7 @@ describe("loadCodePens function", () => {
     });
 
     loadCodePens();
+
     expect(addSpy).toHaveBeenCalledWith("DOMContentLoaded", expect.any(Function), {
       once: true,
     });
@@ -209,8 +212,11 @@ describe("loadCodePens function", () => {
     loadCodePens();
 
     const wrapper = document.querySelector(".code-pen-embed-wrapper");
+
     expect(wrapper).toBeTruthy();
+
     const form = wrapper!.querySelector("form");
+
     expect(form).toBeNull();
 
     container.remove();
@@ -232,6 +238,7 @@ describe("loadCodePens function", () => {
     expect(() => loadCodePens()).not.toThrow();
 
     const iframes = document.querySelectorAll("iframe");
+
     expect(iframes).toHaveLength(1);
     expect(iframes[0].src).toContain("codepen.io/anon/embed/abc");
   });
@@ -313,9 +320,13 @@ describe("getDataFromDOM function", () => {
     loadCodePens(".prefill-test", { prefill: {} });
 
     const wrapper = document.querySelector(".code-pen-embed-wrapper");
+
     expect(wrapper).toBeTruthy();
+
     const form = wrapper!.querySelector("form");
+
     expect(form).toBeTruthy();
+
     const dataInput = form!.querySelector('input[name="data"]')!;
     const data = JSON.parse((dataInput as HTMLInputElement).value) as Record<string, unknown>;
 
@@ -341,10 +352,15 @@ describe("getDataFromDOM function", () => {
     loadCodePens(".test-empty-prefill");
 
     const wrapper = document.querySelector(".code-pen-embed-wrapper");
+
     expect(wrapper).toBeTruthy();
+
     const form = wrapper!.querySelector("form");
+
     expect(form).toBeTruthy();
+
     const dataInput = form!.querySelector<HTMLInputElement>('input[name="data"]');
+
     expect(dataInput).not.toBeNull();
     expect(dataInput!.value).toBe("{}");
   });
@@ -362,10 +378,15 @@ describe("getDataFromDOM function", () => {
     loadCodePens(".test-no-data-prefill", { prefill: {} });
 
     const wrapper = document.querySelector(".code-pen-embed-wrapper");
+
     expect(wrapper).toBeTruthy();
+
     const form = wrapper!.querySelector("form");
+
     expect(form).toBeTruthy();
+
     const dataInput = form!.querySelector('input[name="data"]');
+
     expect(dataInput).toBeNull();
 
     submitSpy.mockRestore();
@@ -399,8 +420,11 @@ describe("getDataFromDOM function", () => {
     expect(() => loadCodePens(".test-raw-percent")).not.toThrow();
 
     const dataInput = document.querySelector<HTMLInputElement>('input[name="data"]');
+
     expect(dataInput).not.toBeNull();
+
     const data = JSON.parse(dataInput!.value) as Record<string, unknown>;
+
     expect(data.title).toBe("width:100% test");
   });
 
@@ -415,8 +439,11 @@ describe("getDataFromDOM function", () => {
     expect(() => loadCodePens(".test-encoded-percent")).not.toThrow();
 
     const dataInput = document.querySelector<HTMLInputElement>('input[name="data"]');
+
     expect(dataInput).not.toBeNull();
+
     const data = JSON.parse(dataInput!.value) as Record<string, unknown>;
+
     expect(data.title).toBe("width:100% test");
   });
 
@@ -464,6 +491,7 @@ describe("getDataFromDOM function", () => {
     expect(() => loadCodePens(".test-null-prefill")).not.toThrow();
 
     const dataInput = document.querySelector<HTMLInputElement>('input[name="data"]');
+
     expect(dataInput).not.toBeNull();
     expect(dataInput!.value).toBe("{}");
   });
@@ -484,6 +512,7 @@ describe("getDataFromDOM function", () => {
     loadCodePens(".test-unknown-lang");
 
     const dataInput = document.querySelector<HTMLInputElement>('input[name="data"]');
+
     expect(dataInput).not.toBeNull();
 
     const data = JSON.parse(dataInput!.value) as Record<string, unknown>;
