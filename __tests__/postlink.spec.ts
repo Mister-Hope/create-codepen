@@ -42,6 +42,7 @@ describe(getPostLink, () => {
       "theme-id": 123,
       "default-tab": "js,result",
     });
+
     expect(link).toContain("theme-id=123");
     expect(link).toContain("default-tab=js%2Cresult");
   });

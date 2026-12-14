@@ -26,3 +26,6 @@ minimumReleaseAgeExcludePrune: true
 trustPolicy: no-downgrade
 trustPolicyExcludePrune: true
 trustPolicyIgnoreAfter: 720
+permissions:
+  tsdown:
+    skills: true

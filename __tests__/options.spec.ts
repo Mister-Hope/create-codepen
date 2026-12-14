@@ -11,6 +11,7 @@ describe(getOptionsFromDom, () => {
     div.dataset.user = "test-user";
 
     const options = getOptionsFromDom(div);
+
     expect(options).toStrictEqual({
       "slug-hash": "abc",
       "theme-id": "123",
@@ -20,6 +21,7 @@ describe(getOptionsFromDom, () => {
 
   it("should return null if no valid options found", () => {
     const div = document.createElement("div");
+
     expect(getOptionsFromDom(div)).toBeNull();
   });
 
@@ -29,6 +31,7 @@ describe(getOptionsFromDom, () => {
     div.innerHTML = '<a href="https://codepen.io/real-user/pen/abc"></a>';
 
     const options = getOptionsFromDom(div);
+
     expect(options?.user).toBe("real-user");
   });
 
@@ -41,6 +44,7 @@ describe(getOptionsFromDom, () => {
       '<a href="https://codepen.io">CodePen</a>.</span>';
 
     const options = getOptionsFromDom(div);
+
     expect(options?.user).toBe("real-user");
   });
 
@@ -51,6 +55,7 @@ describe(getOptionsFromDom, () => {
     div.innerHTML = '<a href="https://codepen.io/from-link/pen/abc"></a>';
 
     const options = getOptionsFromDom(div);
+
     expect(options?.user).toBe("from-data");
   });
 
@@ -63,6 +68,7 @@ describe(getOptionsFromDom, () => {
       "<a>no href</a></span>";
 
     const options = getOptionsFromDom(div);
+
     expect(options?.user).toBe("anon");
   });
 
@@ -71,6 +77,7 @@ describe(getOptionsFromDom, () => {
     div.dataset.slugHash = "abc";
 
     const options = getOptionsFromDom(div);
+
     expect(options?.user).toBe("anon");
   });
 
