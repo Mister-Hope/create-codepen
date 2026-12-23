@@ -49,7 +49,7 @@ const parsePrefill = (raw: string | undefined): Record<string, unknown> | null =
   }
 };
 
-const getDataFromDOM = (container: HTMLElement): string | void => {
+const getDataFromDOM = (container: HTMLElement): string | null => {
   if (Object.hasOwn(container.dataset, "prefill")) {
     const options: Record<string, unknown> = {};
 
@@ -80,6 +80,8 @@ const getDataFromDOM = (container: HTMLElement): string | void => {
 
     return JSON.stringify(options);
   }
+
+  return null;
 };
 
 export const getForm = (options: CodePenConfig): HTMLFormElement => {
