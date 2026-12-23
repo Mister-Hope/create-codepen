@@ -10,6 +10,19 @@
 
 Target: browser-only, ES2020+ with no Node.js dependencies.
 
+## Public API
+
+```ts
+export { renderCodePen } from "./api.js";
+export { loadCodePens, openCodePens } from "./dom.js";
+export {
+  type CodePenOptions,
+  type CodePenDomOptions,
+  type CodePenStyleOptions,
+  type CodePenPrefillOptions,
+} from "./options.js";
+```
+
 ## Architecture
 
 ```
@@ -76,7 +89,8 @@ When `prefill` is absent:
 
 ```bash
 pnpm run test        # Run tests once
-pnpm run dev     # Vite dev server for manual testing
+pnpm run lint        # Run oxlint + oxfmt
+pnpm run dev         # Vite dev server for manual testing
 ```
 
 Test files are co-located or in `tests/` adjacent to source files.
