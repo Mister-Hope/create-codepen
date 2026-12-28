@@ -60,7 +60,7 @@
     "oxlint-tsgolint": "7.1.2000",
     "picocolors": "1.1.1",
     "rimraf": "6.1.6",
-    "tsdown": "0.23.12",
+    "tsdown": "0.23.13",
     "typescript": "7.1.2",
     "unrun": "0.3.1",
     "vite": "8.4.6",
@@ -73,7 +73,7 @@
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "12.30.1",
+      "version": "12.31.0",
       "onFail": "download"
     },
     "runtime": {
